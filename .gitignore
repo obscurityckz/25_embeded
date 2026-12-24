@@ -1,0 +1,63 @@
+# ============================================================
+# Keil MDK / uVision 编译输出
+# ============================================================
+# F407.uvprojx 中 OutputDirectory 指向 MDK-ARM/F407/，
+# .o、.d、.crf、.dep、.lnp、.map、.sct、.htm 等产物都在这里生成。
+MDK-ARM/F407/
+
+# Keil 常见的其它构建输出目录（添加新目标后可能生成）。
+MDK-ARM/Objects/
+MDK-ARM/Listings/
+
+# Keil 编译、链接、调试产生的文件（其它目录下的同类产物也一并忽略）。
+*.o
+*.d
+*.crf
+*.dep
+*.lnp
+*.map
+*.lst
+*.sct
+*.iex
+*.axf
+*.elf
+*.hex
+*.bin
+*.plg
+*.fed
+*.tra
+*.build_log.htm
+
+# uVision 按 Windows 用户生成的界面布局 / 窗口状态文件。
+# 例如仓库里原有的 F407.uvguix.HP、F407.uvguix.20925。
+*.uvguix.*
+
+# ============================================================
+# VS Code / Keil Assistant 的本机配置与运行日志
+# ============================================================
+# 根目录和 MDK-ARM/.vscode 下的 .vscode 都只保存本机设置、
+# 绝对路径、插件日志或进程锁，克隆工程后会自动重新生成。
+.vscode/
+*.log
+*.lock
+
+# ============================================================
+# 本地备份、临时文件和系统垃圾文件
+# ============================================================
+*.bak
+*.orig
+*.old
+*~
+*.tmp
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 说明：
+# 1. 不要忽略 MDK-ARM/*.uvprojx、*.uvoptx 和 startup_stm32f407xx.s，
+#    它们分别是 Keil 工程配置、调试配置和启动文件。
+# 2. 不要忽略 Drivers/、Middlewares/、Core/ 或 Peripheral/ 整个目录，
+#    其中包含编译所需的 HAL、CMSIS、FreeRTOS、用户源码及头文件。
+# 3. 此文件只规定 Git 不上传哪些文件，不会删除磁盘上的任何内容。

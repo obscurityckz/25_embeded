@@ -1,0 +1,76 @@
+#ifndef _MYSPI_H
+#define _MYSPI_H
+
+#include "main.h"
+#include "gpio.h"
+
+/*引脚配置信息*/
+
+////PB7 CSN
+//#define SPI_CSN_GPIO_PORT			GPIOB
+//#define SPI_CSN_GPIO_PIN			GPIO_PIN_7
+//#define SPI_CSN_GPIO_MODE			GPIO_MODE_OUTPUT_PP		//普通GPIO推挽输出
+//#define SPI_CSN_GPIO_SPEED			GPIO_SPEED_FREQ_HIGH	//25-100MHz
+
+
+////PB5 MOSI 
+//#define SPI_MOSI_GPIO_PORT			GPIOB
+//#define SPI_MOSI_GPIO_PIN			GPIO_PIN_5
+//#define SPI_MOSI_GPIO_MODE			GPIO_MODE_AF_PP			//复用推挽输出
+//#define SPI_MOSI_GPIO_SPEED			GPIO_SPEED_FREQ_HIGH	//25-100MHz
+
+
+////PB4 MISO
+//#define SPI_MISO_GPIO_PORT			GPIOB
+//#define SPI_MISO_GPIO_PIN			GPIO_PIN_4
+//#define SPI_MISO_GPIO_MODE			GPIO_MODE_AF_PP			//复用推挽输出
+//#define SPI_MISO_GPIO_SPEED			GPIO_SPEED_FREQ_HIGH	//25-100MHz
+
+
+////PB3 CLK	
+//#define SPI_CLK_GPIO_PORT			GPIOB
+//#define SPI_CLK_GPIO_PIN			GPIO_PIN_3
+//#define SPI_CLK_GPIO_MODE			GPIO_MODE_AF_PP			//复用推挽输出
+//#define SPI_CLK_GPIO_SPEED			GPIO_SPEED_FREQ_HIGH	//25-100MHz
+
+//PA4 CSN
+#define SPI_CSN_GPIO_PORT			GPIOA
+#define SPI_CSN_GPIO_PIN			GPIO_PIN_4
+#define SPI_CSN_GPIO_MODE			GPIO_MODE_OUTPUT_PP		//普通GPIO推挽输出
+#define SPI_CSN_GPIO_SPEED			GPIO_SPEED_FREQ_HIGH	//25-100MHz
+
+
+//PA5 CLK	
+#define SPI_CLK_GPIO_PORT			GPIOA
+#define SPI_CLK_GPIO_PIN			GPIO_PIN_5
+#define SPI_CLK_GPIO_MODE			GPIO_MODE_AF_PP			//复用推挽输出
+#define SPI_CLK_GPIO_SPEED			GPIO_SPEED_FREQ_HIGH	//25-100MHz
+
+
+//PA7 MOSI 
+#define SPI_MOSI_GPIO_PORT			GPIOA
+#define SPI_MOSI_GPIO_PIN			GPIO_PIN_7
+#define SPI_MOSI_GPIO_MODE			GPIO_MODE_AF_PP			//复用推挽输出
+#define SPI_MOSI_GPIO_SPEED			GPIO_SPEED_FREQ_HIGH	//25-100MHz
+
+
+//PA6 MISO
+#define SPI_MISO_GPIO_PORT			GPIOA
+#define SPI_MISO_GPIO_PIN			GPIO_PIN_6
+#define SPI_MISO_GPIO_MODE			GPIO_MODE_AF_PP			//复用推挽输出
+#define SPI_MISO_GPIO_SPEED			GPIO_SPEED_FREQ_HIGH	//25-100MHz
+
+
+
+//软件 片选
+#define SPI_CSN_L()			HAL_GPIO_WritePin(SPI_CSN_GPIO_PORT, SPI_CSN_GPIO_PIN, GPIO_PIN_RESET)
+#define SPI_CSN_H()			HAL_GPIO_WritePin(SPI_CSN_GPIO_PORT, SPI_CSN_GPIO_PIN, GPIO_PIN_SET)
+
+
+void mySPI_Init(void);
+
+extern SPI_HandleTypeDef hspi1; //硬件SPI句柄，包含了SPI的实例和结构体成员
+
+//uint8_t mySPI_SwapByte(uint8_t byte);//软件模拟不能够实现通讯
+
+#endif
