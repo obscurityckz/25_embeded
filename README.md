@@ -217,7 +217,7 @@ JY901S 初始化时先等待 500 ms，再对偏航角 `IMU1.angz` 采样 200 次
 1. 克隆仓库，或下载仓库源码压缩包：
 
    ```bash
-   git clone https://github.com/obscurityckz/embeded.git
+   git clone https://github.com/obscurityckz/25_embeded.git
    ```
 
 2. 使用 Keil MDK-ARM 打开 `MDK-ARM/F407.uvprojx`，选择目标 `F407`。
